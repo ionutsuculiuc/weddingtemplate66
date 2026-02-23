@@ -1,26 +1,423 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cream-light: #FAF3E0;
+  --cream: #F0E6CC;
+  --cream-mid: #E8DABE;
+  --cream-dark: #D9C9A8;
+  --cream-deep: #C4B393;
+  --gold: #B8943F;
+  --gold-bright: #C9A84C;
+  --gold-light: #D4B96A;
+  --gold-pale: #E2D09E;
+  --brown-dark: #3D2E1E;
+  --brown: #5C4833;
+  --brown-light: #7A6548;
+  --text-dark: #3D2E1E;
+  --text-mid: #5C4833;
+  --text-light: #7A6548;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream-light: var(--cream-light);
+  --color-cream: var(--cream);
+  --color-cream-mid: var(--cream-mid);
+  --color-cream-dark: var(--cream-dark);
+  --color-cream-deep: var(--cream-deep);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-light: var(--gold-light);
+  --color-gold-pale: var(--gold-pale);
+  --color-brown-dark: var(--brown-dark);
+  --color-brown: var(--brown);
+  --color-brown-light: var(--brown-light);
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-lora);
+  --font-script: var(--font-great-vibes);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: url('/texture-background-white-satin.jpg') center / cover fixed no-repeat;
+  color: var(--text-dark);
+  font-family: var(--font-lora), Georgia, serif;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════
+   VELVET / WEDDING DRESS TEXTURE
+   Wavy silk folds + soft sheen + subtle grain
+   ═══════════════════════════════════════ */
+
+/* Soft wavy folds — like fabric draping */
+.velvet-waves {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 1440 900'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='0' y1='1' y2='0'%3E%3Cstop offset='0' stop-color='%23F0E6CC'/%3E%3Cstop offset='1' stop-color='%23FAF3E0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23a)' width='1440' height='900'/%3E%3Cpath fill='%23efe3c8' fill-opacity='0.3' d='M0 600 Q360 540 720 600 T1440 580 V900 H0Z'/%3E%3Cpath fill='%23e8dabe' fill-opacity='0.2' d='M0 650 Q360 590 720 660 T1440 630 V900 H0Z'/%3E%3Cpath fill='%23f5ecd7' fill-opacity='0.25' d='M0 700 Q360 660 720 710 T1440 690 V900 H0Z'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* Repeating soft wave pattern — horizontal silk ripples */
+.silk-ripple {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 40px,
+      rgba(217, 201, 168, 0.15) 40px,
+      rgba(217, 201, 168, 0.15) 41px,
+      transparent 41px,
+      transparent 80px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 60px,
+      rgba(232, 218, 190, 0.1) 60px,
+      rgba(232, 218, 190, 0.1) 62px,
+      transparent 62px,
+      transparent 120px
+    );
+}
+
+/* Soft diagonal sheen — like light catching velvet */
+.velvet-sheen {
+  background-image:
+    linear-gradient(
+      155deg,
+      transparent 0%,
+      rgba(250, 243, 224, 0.4) 20%,
+      transparent 35%,
+      rgba(250, 243, 224, 0.3) 55%,
+      transparent 70%,
+      rgba(250, 243, 224, 0.2) 85%,
+      transparent 100%
+    );
+  background-size: 100% 200%;
+  background-attachment: fixed;
+}
+
+/* Subtle grain/noise — like fabric texture closeup */
+.fabric-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Damask-inspired pattern — cream on cream */
+.damask-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 10 C44 18, 52 22, 56 28 C60 34, 56 40, 40 44 C24 40, 20 34, 24 28 C28 22, 36 18, 40 10Z' fill='rgba(184,148,63,0.04)' /%3E%3Cpath d='M40 44 C44 52, 52 56, 56 62 C60 68, 56 74, 40 78 C24 74, 20 68, 24 62 C28 56, 36 52, 40 44Z' fill='rgba(184,148,63,0.04)' /%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 80px 80px;
+}
+
+/* ═══════════════════════════════════════
+   PAGE FRAME — gilded painting frame
+   Thick molding with 3D depth illusion
+   ═══════════════════════════════════════ */
+.page-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* Outer frame — the main thick gilded molding */
+.page-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Thick border = the frame itself */
+  border: 14px solid;
+  border-image: linear-gradient(
+    160deg,
+    #D4B96A 0%,
+    #C9A84C 8%,
+    #8B6914 18%,
+    #A07D28 28%,
+    #C9A84C 38%,
+    #D4B96A 48%,
+    #B8943F 58%,
+    #8B6914 68%,
+    #A07D28 78%,
+    #C9A84C 88%,
+    #D4B96A 100%
+  ) 1;
+  box-shadow:
+    /* Inner bevel — light top-left, dark bottom-right = 3D depth */
+    inset 4px 4px 6px rgba(226, 208, 158, 0.5),
+    inset -4px -4px 6px rgba(80, 58, 10, 0.4),
+    inset 2px 2px 3px rgba(255, 245, 200, 0.3),
+    inset -2px -2px 3px rgba(60, 44, 8, 0.3),
+    /* Outer shadow for frame to pop off the page */
+    4px 4px 12px rgba(60, 44, 8, 0.3),
+    2px 2px 6px rgba(60, 44, 8, 0.2),
+    -1px -1px 4px rgba(60, 44, 8, 0.1),
+    /* Soft glow */
+    0 0 20px rgba(184, 148, 63, 0.1);
+}
+
+/* Inner accent line — gold pinstripe inside the molding */
+.page-frame::after {
+  content: '';
+  position: absolute;
+  inset: 18px;
+  border: 1.5px solid rgba(184, 148, 63, 0.35);
+  box-shadow:
+    0 0 0 1px rgba(226, 208, 158, 0.1),
+    inset 0 0 0 1px rgba(226, 208, 158, 0.05);
+}
+
+/* ═══════════════════════════════════════
+   GOLD FOIL TEXT — warm gold on cream
+   ═══════════════════════════════════════ */
+.gold-text {
+  background: linear-gradient(
+    to bottom,
+    #C4A44A 10%,
+    #8B6914 25%,
+    #C4A44A 35%,
+    #D4B96A 50%,
+    #B8943F 65%,
+    #9A7B30 80%,
+    #C4A44A 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    #9A7B30 0%,
+    #C4A44A 15%,
+    #E2D09E 25%,
+    #D4B96A 35%,
+    #B8943F 50%,
+    #9A7B30 65%,
+    #C4A44A 80%,
+    #E2D09E 90%,
+    #9A7B30 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* ═══════════════════════════════════════
+   ROYAL DOUBLE BORDER FRAME — warm tones
+   ═══════════════════════════════════════ */
+.royal-frame {
+  position: relative;
+  border: 1px solid rgba(184, 148, 63, 0.4);
+  background: rgba(250, 243, 224, 0.3);
+  box-shadow:
+    0 0 40px rgba(184, 148, 63, 0.06),
+    0 0 80px rgba(184, 148, 63, 0.03),
+    inset 0 0 40px rgba(184, 148, 63, 0.04);
+}
+
+.royal-frame::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(184, 148, 63, 0.25);
+  pointer-events: none;
+}
+
+.royal-frame::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(184, 148, 63, 0.1);
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════
+   EVENT CARDS — cream tones
+   ═══════════════════════════════════════ */
+.event-card {
+  position: relative;
+  background: rgba(250, 243, 224, 0.4);
+  border: 1px solid rgba(184, 148, 63, 0.25);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.event-card::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(184, 148, 63, 0.1);
+  pointer-events: none;
+}
+
+.event-card:hover {
+  border-color: rgba(184, 148, 63, 0.45);
+  box-shadow: 0 0 30px rgba(184, 148, 63, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ═══════════════════════════════════════
+   FORM STYLING — cream palette
+   ═══════════════════════════════════════ */
+.form-input {
+  background: rgba(250, 243, 224, 0.5);
+  border: 1px solid rgba(184, 148, 63, 0.25);
+  color: var(--text-dark);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 12px rgba(184, 148, 63, 0.12);
+}
+
+.form-input::placeholder {
+  color: rgba(92, 72, 51, 0.35);
+}
+
+.form-input option {
+  background: var(--cream);
+  color: var(--text-dark);
+}
+
+/* ═══════════════════════════════════════
+   GOLD BUTTON
+   ═══════════════════════════════════════ */
+.btn-gold {
+  background: linear-gradient(
+    135deg,
+    #8B6914 0%,
+    #B8943F 20%,
+    #C9A84C 40%,
+    #D4B96A 50%,
+    #C9A84C 60%,
+    #B8943F 80%,
+    #8B6914 100%
+  );
+  color: #FAF3E0;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(212, 185, 106, 0.5);
+}
+
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.15) 40%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0.15) 60%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  animation: btnShine 3s ease-in-out infinite;
+}
+
+@keyframes btnShine {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+.btn-gold:hover {
+  box-shadow:
+    0 0 20px rgba(184, 148, 63, 0.25),
+    0 0 40px rgba(184, 148, 63, 0.1);
+  transform: translateY(-2px);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════
+   ATTENDANCE TOGGLE
+   ═══════════════════════════════════════ */
+.attendance-btn {
+  border: 1px solid rgba(184, 148, 63, 0.25);
+  background: rgba(250, 243, 224, 0.3);
+  color: var(--text-light);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.attendance-btn:hover {
+  border-color: rgba(184, 148, 63, 0.4);
+  background: rgba(250, 243, 224, 0.5);
+}
+
+.attendance-btn.active {
+  border-color: var(--gold);
+  background: rgba(184, 148, 63, 0.1);
+  color: var(--text-dark);
+  box-shadow: 0 0 15px rgba(184, 148, 63, 0.1);
+}
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════ */
+.fade-section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Slide down for conditional form fields */
+.slide-down {
+  animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; max-height: 0; transform: translateY(-10px); }
+  to { opacity: 1; max-height: 500px; transform: translateY(0); }
+}
+
+.toast {
+  animation: slideUp 0.5s ease-out, fadeOut 0.5s ease-in 2.5s forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.countdown-value {
+  text-shadow: 0 0 15px rgba(184, 148, 63, 0.2);
+}
+
+/* Engraved text — warm brown tones */
+.engraved {
+  color: var(--brown-light);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5),
+    0 -1px 0 rgba(0, 0, 0, 0.05);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
